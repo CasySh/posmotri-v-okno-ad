@@ -49,3 +49,321 @@ ol {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background-color: #D9D9D9;
 }
+
+/* --- ШАГ 1 и 2: ЛЕЙАУТ И РАЗМЕРЫ --- */
+
+/* Центрируем весь контент на странице */
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 30px; /* Небольшие отступы от краев экрана */
+}
+
+/* Основной контейнер с двумя колонками */
+.content {
+  display: flex;
+  align-items: flex-end; /* Прижимаем колонки к низу */
+  gap: 30px;
+  width: 1140px; /* Примерная ширина по макету */
+}
+
+/* Левая колонка (видео и форма) */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Контейнер для видео */
+.result__video-container {
+  width: 711px;
+  height: 386px;
+  /* position: relative; понадобится позже для прелоадера */
+}
+
+/* Само видео */
+.result__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Видео заполняет контейнер, не искажаясь */
+}
+
+/* Форма поиска: элементы в строку */
+.search-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Правая колонка (заголовок и карточки) */
+.content__details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Занимает оставшееся место */
+  gap: 26px;
+  height: 100%; /* Растягиваем по высоте левой колонки */
+}
+
+/* Контейнер со списком карточек и скроллом */
+.content__list-container {
+  height: 298px; /* Фиксированная высота */
+  overflow-y: auto; /* Добавляем вертикальный скролл */
+  /* position: relative; понадобится позже для прелоадера */
+}
+
+/* Сам список карточек */
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Расстояние между карточками */
+}
+
+/* Карточка внутри списка */
+.content__video-card {
+  display: flex;
+  align-items: flex-start; /* Прижимаем к верху */
+  gap: 10px;
+}
+
+/* Картинка (превью) внутри карточки */
+.content__video-card-thumbnail {
+  width: 194px;
+  height: 103px;
+  object-fit: cover; /* Заполняем блок */
+  object-position: center; /* Центрируем картинку */
+}
+
+/* Контейнер с текстом внутри карточки */
+.content__video-card-description-container {
+  flex-grow: 1; /* Занимает все оставшееся место */
+}
+
+/* --- ШАГ 3: СТИЛИ ТЕКСТОВ --- */
+
+/* Заголовки в форме */
+.search-form__fieldset-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+/* Главный заголовок "Посмотри в окно" */
+.title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 75px;
+  font-weight: 700;
+  line-height: 0.94; /* Очень плотный интерлиньяж по макету */
+  text-transform: uppercase;
+}
+
+/* Акцентное слово "По-" */
+.content__accent {
+  color: #545050;
+}
+
+/* Сброс стилей ссылки карточки */
+.content__card-link {
+  text-decoration: none;
+  color: #fff;
+}
+
+/* Название города в карточке (с обрезкой) */
+.content__video-card-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 30px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Добавляет "..." при переполнении */
+}
+
+/* Описание в карточке (с ограничением строк) */
+.content__video-card-description {
+  font-size: 18px;
+  line-height: 0.9; /* Необычный интерлиньяж из макета */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Показываем максимум 2 строки */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- ШАГ 4: ФОРМЫ --- */
+
+/* Класс для скрытия элементов (уже был в задании) */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Убираем рамку у fieldset */
+.search-form__fieldset {
+  border: none;
+}
+
+/* Чекбоксы в линию */
+.search-form__checkbox-list {
+  display: flex;
+  gap: 15px;
+}
+
+/* Обертка лейбла (текст + инпут) */
+.search-form__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  cursor: pointer; /* По Шагу 7 */
+}
+
+/* Стилизация текстового поля */
+.search-form__textfield {
+  width: 225px;
+  border: none;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  background-color: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  padding: 3px 0;
+  appearance: none; /* Сброс дефолтных стилей браузера */
+}
+
+/* Подсказка внутри текстового поля */
+.search-form__textfield::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* Сброс обводки при фокусе у самого поля */
+.search-form__textfield:focus {
+  outline: none;
+}
+
+/* Обводка для всей обертки лейбла, когда поле в фокусе с клавиатуры */
+.search-form__label:has(.search-form__textfield:focus-visible) {
+  outline: 1px solid #fff;
+}
+
+/* Псевдо-чекбокс (квадрат) */
+.search-form__pseudo-checkbox {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #fff;
+  padding: 1px; /* Отступ между рамкой и заливкой */
+}
+
+/* Внутренняя заливка (которая появляется при выборе) */
+.search-form__pseudo-checkbox::after {
+  content: '';
+  display: block;
+  background-color: #fff;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* По умолчанию скрыта */
+}
+
+/* Показываем заливку, если чекбокс выбран */
+.search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
+  opacity: 1;
+}
+
+/* Подчеркивание текста при наведении на лейбл */
+.search-form__label:hover .search-form__label-text {
+  text-decoration: underline;
+}
+
+/* Обводка чекбокса при фокусе с клавиатуры */
+.search-form__label:has(.search-form__checkbox:focus-visible) {
+  outline: 1px solid #fff;
+}
+
+/* --- ШАГИ 5, 6, 7, 8: КНОПКИ, СОСТОЯНИЯ, ПРЕЛОАДЕР --- */
+
+/* Общие стили кнопок */
+.button {
+  border: 1px solid #fff;
+  background-color: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer; /* Шаг 7 */
+  padding: 6px;
+}
+
+/* Кнопка "Найти" */
+.search-form__submit-button {
+  align-self: flex-end; /* Прижимаем к низу */
+  padding: 6px 73px;
+}
+
+/* Кнопка "Показать еще" */
+.more-button {
+  width: 100%; /* Растягиваем на всю ширину */
+}
+
+/* Состояния кнопок */
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:active {
+  background-color: #545050;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
+
+/* Стили карточек */
+.content__card-link {
+  display: block; /* Делаем ссылку блочной (Шаг 6) */
+}
+
+/* Отступы для карточек, чтобы обводка не прилипала */
+.content__list-item {
+  padding: 0 3px;
+}
+
+/* Текущая выбранная карточка */
+.content__card-link_current {
+  background-color: #545050;
+}
+
+/* Нажатие на карточку */
+.content__card-link:active {
+  background-color: #545050;
+}
+
+/* Наведение на карточку (подчеркиваем текст) */
+.content__card-link:hover .content__video-card-title,
+.content__card-link:hover .content__video-card-description {
+  text-decoration: underline;
+}
+
+/* Фокус на карточке */
+.content__card-link:focus {
+  outline: none;
+}
+
+.content__card-link:focus-visible {
+  outline: 1px solid #fff;
+}
+
+/* Шаг 8: Позиционирование прелоадеров */
+.result__video-container,
+.content__list-container {
+  position: relative; /* Чтобы прелоадер встал ровно поверх них */
+}
